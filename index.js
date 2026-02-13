@@ -1,15 +1,17 @@
 
-const express = require('express');
 import express  from "express" ;
-import dotenv from "dotenv"
+import dotenv from "dotenv";
+import connectdb from "./config/db";
+import { connect } from "mongoose";
 
-dotenv.config({});
+dotenv.config({});// first it will be configured
 
-const PORT = process.env.PORT
+const PORT = process.env.PORT || 5000;
 
 const app = express();
 
 app.listen(PORT , ()=>{
-   console.log("server is listenign to your port ${PORT}" );
+   connectdb();
+   console.log(`server is listening to your port ${PORT}` );
    
 })
